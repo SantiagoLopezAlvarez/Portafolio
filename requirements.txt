@@ -1,0 +1,16 @@
+pandas
+numpy
+matplotlib
+seaborn
+jupyter
+ipykernel
+numpy-financial
+streamlit
+openpyxl
+plotly
+scikit-learn
+scipy
+statsmodels
+requests
+beautifulsoup4
+sqlalchemy
