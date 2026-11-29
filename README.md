@@ -4,4 +4,4 @@ Soy Santiago López, un apasionado del análisis de datos, la visualización y l
 
 ## Proyectos
 
-- [Proyecto 1](./projects/proyecto-1/README.md): espacio inicial para documentar el objetivo, los datos y los resultados del primer análisis.
+- [Análisis econométrico del crecimiento municipal](./projects/Proyecto-1-econometria-municipal/README.md): estudio de la relación entre características municipales y el crecimiento del valor agregado per cápita en cinco departamentos de Colombia.

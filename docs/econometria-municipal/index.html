@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Análisis econométrico del crecimiento del valor agregado per cápita en 276 municipios colombianos entre 2012 y 2019.">
+<title>Crecimiento municipal en Colombia | Santiago López</title>
+<style>
+:root{color-scheme:light;--ink:#122a29;--muted:#46615c;--line:#c9dbd2;--paper:#f4f8f4;--green:#11664e;--bright:#c8ff9e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.65 system-ui,sans-serif}a{color:inherit;text-underline-offset:.25em}a:focus-visible,button:focus-visible{outline:3px solid #b26421;outline-offset:4px}.wrap{width:min(100% - 2.5rem,70rem);margin:auto}.hero{background:#102f2c;color:#ecfff1;padding-bottom:3.5rem}.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:1.1rem 0;border-bottom:1px solid #427268}.nav a{font-weight:650}.hero-inner{padding:4rem 0 2.5rem}.eyebrow{font-size:.875rem;font-weight:750;letter-spacing:.09em;text-transform:uppercase;color:var(--bright)}h1,h2,h3,p{margin-top:0}h1,h2{font-family:Georgia,serif;line-height:1.08;font-weight:500}h1{font-size:clamp(2.75rem,7vw,6.3rem);max-width:15ch;margin-bottom:1.25rem;letter-spacing:-.055em}h2{font-size:clamp(2rem,4.5vw,3.55rem);letter-spacing:-.045em;margin-bottom:1rem}.hero-inner p{max-width:57ch;color:#d0e9d9;font-size:1.125rem}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#427268;border:1px solid #427268;margin:0}.metrics div{background:#102f2c;padding:1.05rem}.metrics div{display:flex;flex-direction:column}.metrics dt{color:#d0e9d9;order:1}.metrics dd{margin:0;color:var(--bright);font-size:clamp(1.5rem,4vw,2.6rem);font-weight:750;line-height:1.15;font-variant-numeric:tabular-nums}
+main section{padding:3.5rem 0;border-bottom:1px solid var(--line)}.intro{max-width:67ch;color:var(--muted)}.chart{background:white;border:1px solid var(--line);border-radius:1rem;padding:clamp(1rem,4vw,2rem);margin:1.5rem 0 0}.controls{display:flex;gap:.45rem;margin-bottom:1.25rem}.controls[hidden]{display:none}.controls button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:2rem;padding:.5rem .85rem;font:inherit;font-size:.9rem;cursor:pointer}.controls button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:white}.chart ul{list-style:none;padding:0;margin:0}.bar-row{display:grid;grid-template-columns:13rem 1fr 4.4rem;align-items:center;gap:.75rem;margin:.65rem 0}.track{height:.72rem;background:#e3eee8;border-radius:1rem;overflow:hidden}.fill{display:block;height:100%;background:var(--green);border-radius:1rem}.bar-row small{display:block;color:var(--muted);font-size:.875rem}.value{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}.chart figcaption{color:var(--muted);margin-top:1rem}.table-wrap{overflow-x:auto;margin:1.35rem 0}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:.65rem .7rem;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child{text-align:left;white-space:normal}thead{background:#dcebe1}.significant{background:#eaf4ec}.methods{display:grid;grid-template-columns:1fr 1fr;gap:2rem}.methods h3{margin-bottom:.45rem}.methods p{color:var(--muted)}footer{background:#102f2c;color:#ecfff1;padding:2.5rem 0}footer p{margin:0 0 .65rem}footer ul{display:flex;gap:.5rem 1.4rem;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+@media(max-width:40rem){.hero-inner{padding-top:2.6rem}.wrap{width:min(100% - 1.5rem,70rem)}.metrics div{padding:.65rem}.metrics dt{font-size:.875rem;line-height:1.3}.bar-row{grid-template-columns:1fr auto;gap:.15rem .5rem;margin-bottom:1rem}.track{grid-row:2;grid-column:1/-1}.value{grid-row:1;grid-column:2}.bar-row small{display:inline;margin-left:.4rem}.methods{grid-template-columns:1fr;gap:.5rem}main section{padding:2.5rem 0}th,td{padding:.45rem .4rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <nav class="nav" aria-label="Portafolio">
+      <span>Santiago López · Análisis de datos</span>
+      <a href="https://github.com/SantiagoLopezAlvarez/Portafolio/tree/main/projects/Proyecto-1-econometria-municipal">Ver proyecto en GitHub</a>
+    </nav>
+    <div class="hero-inner">
+      <p class="eyebrow">Colombia · 2012–2019</p>
+      <h1>Crecimiento económico municipal</h1>
+      <p>¿Cómo se relaciona el nivel económico inicial con el crecimiento del valor agregado per cápita? Un análisis de municipios de Santander, Norte de Santander, Boyacá, Arauca y Casanare.</p>
+    </div>
+    <dl class="metrics">
+      <div><dt>Municipios en la base</dt><dd>276</dd></div>
+      <div><dt>Crecimiento anual medio</dt><dd>6,9 %</dd></div>
+      <div><dt>R² de la regresión</dt><dd>0,245</dd></div>
+    </dl>
+  </div>
+</header>
+<main class="wrap">
+  <section aria-labelledby="departamentos">
+    <h2 id="departamentos">El crecimiento por departamento</h2>
+    <p class="intro">La mitad central de los municipios creció entre 4,9 % y 9,3 % anual. El menor crecimiento observado fue de −9,2 % y el mayor de 25,9 %. El gráfico resume el crecimiento de los municipios de cada departamento con el mismo peso para cada municipio.</p>
+    <figure class="chart">
+      <div class="controls" id="controls" role="group" aria-label="Medida de crecimiento" hidden>
+        <button type="button" data-stat="mean" aria-pressed="true">Promedio</button>
+        <button type="button" data-stat="median" aria-pressed="false">Mediana</button>
+      </div>
+      <ul id="department-bars" aria-label="Crecimiento anual por departamento" aria-live="polite">
+        <li class="bar-row" data-mean="8.06" data-median="7.84"><span>Boyacá <small>123 municipios</small></span><span class="track" aria-hidden="true"><span class="fill" style="width:80.6%"></span></span><span class="value">8,06 %</span></li>
+        <li class="bar-row" data-mean="7.28" data-median="7.22"><span>Santander <small>87 municipios</small></span><span class="track" aria-hidden="true"><span class="fill" style="width:72.8%"></span></span><span class="value">7,28 %</span></li>
+        <li class="bar-row" data-mean="5.67" data-median="5.77"><span>Norte de Santander <small>40 municipios</small></span><span class="track" aria-hidden="true"><span class="fill" style="width:56.7%"></span></span><span class="value">5,67 %</span></li>
+        <li class="bar-row" data-mean="2.43" data-median="3.19"><span>Casanare <small>19 municipios</small></span><span class="track" aria-hidden="true"><span class="fill" style="width:24.3%"></span></span><span class="value">2,43 %</span></li>
+        <li class="bar-row" data-mean="2.15" data-median="3.60"><span>Arauca <small>7 municipios</small></span><span class="track" aria-hidden="true"><span class="fill" style="width:21.5%"></span></span><span class="value">2,15 %</span></li>
+      </ul>
+      <figcaption>Escala de 0 % a 10 %. Cálculos sobre la base municipal procesada de TerriData.</figcaption>
+    </figure>
+  </section>
+  <section aria-labelledby="regresion">
+    <h2 id="regresion">Qué muestra la regresión</h2>
+    <p class="intro">En la muestra de 275 municipios, el nivel económico inicial, la cobertura de alcantarillado y la proporción del gasto destinada a inversión presentaron asociaciones negativas con el crecimiento, con valores p inferiores a 0,05. La estimación compara municipios manteniendo constantes las demás variables incluidas.</p>
+    <div class="table-wrap">
+      <table aria-label="Estimaciones de la regresión lineal con errores estándar HC3">
+        <thead><tr><th scope="col">Variable</th><th scope="col">Coeficiente</th><th scope="col">Valor p</th></tr></thead>
+        <tbody>
+          <tr class="significant"><th scope="row">Nivel económico inicial (log)</th><td>−0,027313</td><td>&lt; 0,0001</td></tr>
+          <tr><th scope="row">Saber 11 en matemáticas</th><td>0,000540</td><td>0,542</td></tr>
+          <tr class="significant"><th scope="row">Cobertura de alcantarillado</th><td>−0,000437</td><td>0,0012</td></tr>
+          <tr><th scope="row">Ocupación formal</th><td>0,000472</td><td>0,216</td></tr>
+          <tr class="significant"><th scope="row">Participación del gasto en inversión</th><td>−0,001260</td><td>0,043</td></tr>
+          <tr><th scope="row">Tasa de violencia interpersonal</th><td>0,000030</td><td>0,062</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="intro">El modelo fue significativo en conjunto (F(6, 268) = 7,390, p = 2,49 × 10⁻⁷). Los valores p usan errores estándar robustos HC3.</p>
+  </section>
+  <section aria-labelledby="metodo">
+    <h2 id="metodo">Cómo se hizo el análisis</h2>
+    <div class="methods">
+      <div><h3>Datos y estimación</h3><p>Se promediaron las ocho variaciones anuales del valor agregado per cápita de 2012 a 2019, usando 2011 como punto de partida. Se estimó el modelo por mínimos cuadrados ordinarios. Un municipio quedó fuera de la regresión por falta del dato de seguridad.</p><p>La prueba de Koenker detectó heterocedasticidad (p ≈ 0,0000195). La especificación con término cuadrático se exploró como alternativa y su término cuadrático obtuvo p = 0,601.</p></div>
+      <div><h3>Alcance de los resultados</h3><p>El valor agregado está expresado en pesos corrientes y la muestra se limita a cinco departamentos. Algunos indicadores corresponden a años distintos. Estas estimaciones describen asociaciones observacionales y su interpretación depende de los datos y de las variables incluidas.</p></div>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap">
+    <p>Santiago López · Portafolio de análisis de datos</p>
+    <ul>
+      <li><a href="https://github.com/SantiagoLopezAlvarez/Portafolio/blob/main/projects/Proyecto-1-econometria-municipal/notebooks/Notebook.ipynb">Notebook en Python</a></li>
+      <li><a href="https://github.com/SantiagoLopezAlvarez/Portafolio/blob/main/projects/Proyecto-1-econometria-municipal/data/processed/base_modelo.csv">Base procesada</a></li>
+      <li><a href="https://terridata.dnp.gov.co/index-app.html#/descargas">Fuente · TerriData (DNP)</a></li>
+    </ul>
+  </div>
+</footer>
+<script>
+const controls = document.getElementById("controls");
+const buttons = [...controls.querySelectorAll("button")];
+const bars = document.getElementById("department-bars");
+const rows = [...bars.children];
+const format = new Intl.NumberFormat("es-CO", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+
+controls.hidden = false;
+for (const button of buttons) {
+  button.addEventListener("click", () => {
+    const statistic = button.dataset.stat;
+    for (const control of buttons) {
+      control.setAttribute("aria-pressed", String(button === control));
+    }
+    for (const row of rows) {
+      const value = Number(row.dataset[statistic]);
+      row.querySelector(".fill").style.width = `${value * 10}%`;
+      row.querySelector(".value").textContent = `${format.format(value)} %`;
+    }
+  });
+}
+</script>
+</body>
+</html>
