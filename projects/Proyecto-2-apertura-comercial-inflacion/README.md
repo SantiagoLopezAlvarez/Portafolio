@@ -1,6 +1,6 @@
 # Apertura comercial e inflación
 
-Proyecto 2 del portafolio de Santiago López · Econometría I · Universidad Nacional de Colombia, Sede Medellín.
+Proyecto 2 del portafolio de Santiago López.
 
 [Leer el informe interactivo](https://santiagolopezalvarez.github.io/Portafolio/apertura-comercial-inflacion/) · [Abrir el notebook con las salidas](notebooks/apertura_comercial_inflacion.ipynb) · [Consultar la muestra utilizada](data/processed/openness_muestra_mc2e.csv)
 
