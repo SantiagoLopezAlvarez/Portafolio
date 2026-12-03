@@ -1,5 +1,7 @@
 # Análisis econométrico del crecimiento municipal en cinco departamentos
 
+[Ver la página de resultados del proyecto](https://santiagolopezalvarez.github.io/Portafolio/econometria-municipal/index.html)
+
 Este proyecto estudia las diferencias en el crecimiento del valor agregado per cápita entre municipios de Santander, Norte de Santander, Boyacá, Arauca y Casanare. El análisis se desarrolla en un notebook de Python a partir de indicadores municipales de TerriData, del Departamento Nacional de Planeación (DNP).
 
 ## Pregunta y objetivo
